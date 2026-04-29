@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World Cup 2026 Sweepstake</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">World Cup 2026</p>
+      <h1>Sweepstake Tracker</h1>
+      <p class="sub">Toggle players and teams, run a locked random draw, then auto-pull results to update points.</p>
+    </div>
+    <div class="hero-card">
+      <div class="big" id="poolTotal">£55</div>
+      <span>Prize pool</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid two">
+      <div class="card">
+        <div class="card-title"><h2>1. Players</h2><button id="addPlayerBtn">Add player</button></div>
+        <p class="hint">Only active players are included in the draw.</p>
+        <div id="playersList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><h2>2. Teams</h2><button id="addTeamBtn">Add team</button></div>
+        <p class="hint">Switch off teams you want excluded before running the draw.</p>
+        <div id="teamsList" class="list teams"></div>
+      </div>
+    </section>
+
+    <section class="card draw-card">
+      <h2>3. Run the draw</h2>
+      <p id="drawSummary" class="hint"></p>
+      <div class="actions">
+        <button class="primary" id="runDrawBtn">Run / Re-run Draw</button>
+        <button id="clearDrawBtn">Clear draw</button>
+      </div>
+      <div id="allocations" class="allocations"></div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>Leaderboard</h2>
+        <table>
+          <thead><tr><th>Rank</th><th>Player</th><th>Points</th><th>Prize</th></tr></thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Prize split</h2>
+        <label>Entry fee (£)<input id="entryFee" type="number" min="0" step="0.5" /></label>
+        <div class="prizes">
+          <div><strong>1st</strong><span id="p1">£0</span><small>60%</small></div>
+          <div><strong>2nd</strong><span id="p2">£0</span><small>30%</small></div>
+          <div><strong>3rd</strong><span id="p3">£0</span><small>10%</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+    <section class="card">
+      <div class="card-title">
+        <h2>Player team points</h2>
+        <select id="playerFilter" aria-label="Select player"></select>
+      </div>
+      <p class="hint">Pick one player to see their allocated teams and how many points each team has earned.</p>
+      <div id="playerTeamsView"></div>
+    </section>
+
+      <div class="card-title"><h2>Auto results</h2><button id="fetchBtn">Fetch results now</button></div>
+      <p class="hint">Use an API-Football key. Keep this private if you publish the site publicly. For private/family use, saving it in your browser is usually fine.</p>
+      <div class="settings">
+        <label>API-Football key<input id="apiKey" type="password" placeholder="x-apisports-key" /></label>
+        <label>World Cup league ID<input id="leagueId" type="text" placeholder="e.g. 1 or provider-specific ID" /></label>
+        <label>Season<input id="season" type="text" value="2026" /></label>
+      </div>
+      <div class="actions">
+        <button id="saveApiBtn">Save API settings</button>
+        <button id="sampleBtn">Load sample results</button>
+      </div>
+      <p id="apiStatus" class="status"></p>
+      <table>
+        <thead><tr><th>Date</th><th>Round</th><th>Match</th><th>Score</th><th>Status</th></tr></thead>
+        <tbody id="matchesBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Scoring: win = 3, draw = 1, loss = 0. Final winner gets +2 bonus, so final win totals 5.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
